@@ -1,10 +1,8 @@
-import { Button, HStack } from "@chakra-ui/react";
+import Header from "@/components/home/Header";
 
 export default function Demo() {
   return (
-    <HStack>
-      <Button>Click me</Button>
-      <Button>Click me</Button>
-    </HStack>
+    <>
+<h1>hi hellp</h1>    </>
   );
 }
