@@ -14,7 +14,7 @@ import {
   IconButton,
 } from "@chakra-ui/react";
 import { Clock, Share2, Bookmark } from "lucide-react";
-import { IBlogPost } from "@/types";
+import { IBlogPost, ICategory, ITag } from "@/types";
 import { useColorModeValue } from "@/components/ui/color-mode";
 import { generateSlugUrl } from "@/utils/urlUtils";
 import { Tooltip } from "@/components/ui/tooltip";
@@ -192,15 +192,16 @@ const BlogCard: React.FC<BlogCardProps> = ({
         <VStack p={6} align="stretch" flex="1" gap={4}>
           {/* Categories */}
           <HStack flexWrap="wrap" gap={2}>
-            {post.categories.slice(0, 2).map((categoryId, index) => (
+            {post.categories.slice(0, 2).map((category, index) => (
               <Badge
-                key={`${categoryId}-${index}`}
+                key={`${(category as ICategory)._id || (category as string) || index}-${index}`}
                 colorScheme="blue"
                 variant="subtle"
                 fontSize="xs"
               >
-                {/* In real implementation, you'd resolve category names */}
-                Category {index + 1}
+                {(category as ICategory).name ||
+                  (category as string) ||
+                  `Category ${index + 1}`}
               </Badge>
             ))}
             {post.categories.length > 2 && (
@@ -247,14 +248,14 @@ const BlogCard: React.FC<BlogCardProps> = ({
 
           {/* Tags */}
           <HStack flexWrap="wrap" gap={2} minH="20px">
-            {post.tags.slice(0, 3).map((tagId, index) => (
+            {post.tags.slice(0, 3).map((tag, index) => (
               <Badge
-                key={`${tagId}-${index}`}
+                key={`${(tag as ITag)._id || (tag as string) || index}-${index}`}
                 variant="outline"
                 colorScheme="gray"
                 fontSize="xs"
               >
-                #{tagId}
+                #{(tag as ITag).name || (tag as string) || `Tag ${index + 1}`}
               </Badge>
             ))}
             {post.tags.length > 3 && (

@@ -37,7 +37,7 @@ export default function BlogPage() {
         sortOrder: filters.sortOrder || 'desc',
       });
 
-      const response = await fetch(`/api/posts?${queryParams}`);
+      const response = await fetch(`/api/blogs?${queryParams}`); // Updated to /api/blogs
       
       if (!response.ok) {
         throw new Error('Failed to fetch posts');
@@ -45,9 +45,9 @@ export default function BlogPage() {
       
       const data = await response.json();
       
-      setPosts(data.posts);
-      setTotalPages(data.totalPages);
-      setTotalPosts(data.totalPosts);
+      setPosts(data.data?.posts || []); // Updated to access data.data.posts
+      setTotalPages(data.data?.totalPages || 1);
+      setTotalPosts(data.data?.totalPosts || 0);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred');
     } finally {
@@ -68,8 +68,8 @@ export default function BlogPage() {
           tagsRes.json()
         ]);
         
-        setCategories(categoriesData);
-        setTags(tagsData);
+        setCategories(categoriesData.data || []); // Updated to access data.data
+        setTags(tagsData.data || []);
       }
     } catch (err) {
       console.error('Error fetching filters data:', err);

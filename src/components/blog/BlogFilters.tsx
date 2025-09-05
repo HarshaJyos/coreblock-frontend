@@ -7,12 +7,12 @@ import {
   Text,
   VStack,
   Stack,
-  Select,
   Badge,
   IconButton,
   Flex,
   Separator,
   Collapsible,
+  Select,
 } from "@chakra-ui/react";
 import { Search, ChevronDown, ChevronUp, Filter, X } from "lucide-react";
 import { ICategory, ITag } from "@/types";
@@ -21,7 +21,7 @@ import { useDebounce } from "@/hooks/useDebounce";
 import { useColorModeValue } from "../ui/color-mode";
 import { Input } from "@chakra-ui/react";
 import { InputGroup } from "@/components/ui/input-group";
-import { SelectRoot } from "../ui/select";
+import { SelectRoot } from "../ui/select"; // Updated import
 import { createListCollection } from "@chakra-ui/react";
 import { Checkbox } from "../ui/checkbox";
 import { useDisclosure } from "@chakra-ui/react";
@@ -64,7 +64,6 @@ const BlogFiltersComponent: React.FC<BlogFiltersProps> = ({
 
   const { open: isCategoriesOpen, onToggle: onCategoriesToggle } =
     useDisclosure({ defaultOpen: true });
-
   const { open: isTagsOpen, onToggle: onTagsToggle } = useDisclosure({
     defaultOpen: true,
   });
@@ -280,13 +279,11 @@ const BlogFiltersComponent: React.FC<BlogFiltersProps> = ({
               <Stack gap={2} maxH="200px" overflowY="auto" pr={2}>
                 {categories.map((category) => (
                   <Checkbox
-                    key={category._id || category.slug}
-                    checked={selectedCategories.includes(
-                      category._id || category.slug
-                    )}
+                    key={category._id}
+                    checked={selectedCategories.includes(category._id)}
                     onCheckedChange={(details) =>
                       handleCategoryChange(
-                        category._id || category.slug,
+                        category._id,
                         details.checked === true
                       )
                     }
@@ -331,13 +328,10 @@ const BlogFiltersComponent: React.FC<BlogFiltersProps> = ({
               <Stack gap={2} maxH="250px" overflowY="auto" pr={2}>
                 {tags.map((tag) => (
                   <Checkbox
-                    key={tag._id || tag.slug}
-                    checked={selectedTags.includes(tag._id || tag.slug)}
+                    key={tag._id}
+                    checked={selectedTags.includes(tag._id)}
                     onCheckedChange={(details) =>
-                      handleTagChange(
-                        tag._id || tag.slug,
-                        details.checked === true
-                      )
+                      handleTagChange(tag._id, details.checked === true)
                     }
                     colorPalette="blue"
                     size="sm"

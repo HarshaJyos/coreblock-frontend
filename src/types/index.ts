@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-
 interface RootNode {
   type: "root";
   children: ElementNode[];
@@ -39,7 +38,7 @@ interface IAuthor {
 }
 
 interface ICategory {
-  _id?: string;
+  _id: string; // Changed from _id?: string
   name: string;
   slug: string;
   description?: string;
@@ -49,7 +48,7 @@ interface ICategory {
 }
 
 interface ITag {
-  _id?: string;
+  _id: string; // Changed from _id?: string
   name: string;
   slug: string;
   createdAt: string;
@@ -75,8 +74,8 @@ interface IBlogPost {
   excerpt: string;
   content: RootNode;
   author: IAuthor;
-  categories: string[];
-  tags: string[];
+  categories: string[] | ICategory[];
+  tags: string[] | ITag[];
   metadata: IMetadata;
   status: "draft" | "published" | "archived";
   createdAt: string;
@@ -84,9 +83,7 @@ interface IBlogPost {
   publishedAt?: string;
 }
 
-
-
-interface AuthRequest  {
+interface AuthRequest {
   user?: {
     id: string;
     username: string;
